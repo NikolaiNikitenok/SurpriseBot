@@ -9,6 +9,8 @@ from datetime import datetime, timedelta
 from typing import Optional, Tuple, List, Dict
 
 from aiogram import Bot, Dispatcher, types
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
 from aiogram.filters import CommandStart, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
@@ -32,7 +34,8 @@ WINNERS_COUNT = int(os.getenv("WINNERS_COUNT", "3"))
 if not BOT_TOKEN:
     raise SystemExit("BOT_TOKEN not set in environment")
 
-bot = Bot(BOT_TOKEN)
+# Enable HTML parse mode globally so markup renders consistently
+bot = Bot(BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 storage = MemoryStorage()
 dp = Dispatcher(storage=storage)
 
